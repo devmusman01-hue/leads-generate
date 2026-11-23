@@ -3,17 +3,19 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Crosshair, FilePlus2, FileUser, LayoutDashboard, LogOut, Mail, Menu, Radar, UserRound, X } from "lucide-react";
+import { Crosshair, FilePlus2, LifeBuoy, MessagesSquare, FileUser, LayoutDashboard, LogOut, Mail, Menu, Radar, UserRound, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/jobs", label: "Received with email", icon: Mail },
+  { href: "/inbox", label: "WhatsApp inbox", icon: MessagesSquare },
   { href: "/add-job", label: "Add job", icon: FilePlus2 },
   { href: "/focus", label: "Focus keywords", icon: Crosshair },
   { href: "/profile", label: "Profile", icon: UserRound },
   { href: "/template", label: "Upload a template", icon: FileUser },
+  { href: "/help", label: "Help", icon: LifeBuoy },
 ];
 
 function Logo() {

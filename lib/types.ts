@@ -53,3 +53,15 @@ export type ProfileSection = {
   items: ProfileItem[];
   order: number;
 };
+
+export type InboxItem = {
+  id: string;
+  channel: string;
+  text: string;
+  files: JobFile[];
+  status: "new" | "converted" | "skipped";
+  jobId: string;
+  reason: string;
+  createdAt: string;
+  updatedAt: string;
+};

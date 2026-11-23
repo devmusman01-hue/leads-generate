@@ -47,6 +47,37 @@ export const HELP = {
       ] },
     ],
   },
+  inbox: {
+    title: "WhatsApp inbox",
+    about: "Raw job posts the owner copied from WhatsApp channels (text and/or images). Your job here is to check each one and turn the good ones into proper jobs.",
+    sections: [
+      { heading: "What you do with each New post", items: [
+        "Read the text and look at any image. Images may be job posters, so read them carefully.",
+        "Check it against the Focus keywords page. The green and red badges on the card are only hints, so use your own judgement.",
+        "If it is relevant: open 'Convert to job' and fill in the title, company, apply link, location, salary and description from the post. Put anything else (deadline, how to apply, contact email) in Extra details. Click Convert to job.",
+        "If it is not relevant (outside the focus keywords, expired, duplicate): type a short reason and click Skip.",
+      ] },
+      { heading: "After converting", items: [
+        "The post becomes a job at stage Added, with the original text and images attached to it so the owner can cross-check.",
+        "Continue as normal on the Received with email page: save the customised CV, prepare the application, wait for approval, apply, then report.",
+        "A post is marked Converted so it will not be processed twice. Do not add it again with Add job.",
+      ] },
+      { heading: "Tabs", items: [
+        "New: posts waiting for you. Converted: already turned into jobs. Skipped: rejected posts with the reason (use Reopen if one was skipped by mistake).",
+      ] },
+    ],
+  },
+  help: {
+    title: "Help & agent instructions",
+    about: "The full guide to the portal. Read it before starting work, and come back whenever you are unsure.",
+    sections: [
+      { heading: "What is here", items: [
+        "How the whole process fits together and what each job status means.",
+        "The complete instruction file (AGENT_INSTRUCTIONS.md): copy it or download it.",
+        "A page-by-page guide that matches the Get info panel on every page.",
+      ] },
+    ],
+  },
   addJob: {
     title: "Add job",
     about: "Where new jobs are saved. Jobs differ a lot between platforms, so every field is optional and you can add your own fields.",
