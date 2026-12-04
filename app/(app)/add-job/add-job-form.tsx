@@ -10,7 +10,8 @@ import { FILE_CLS, Label, LinkRows, useSubmit } from "@/components/job-forms";
 const SUGGESTIONS = ["Job type", "Experience", "Deadline", "Contact email", "Remote / On-site", "Tech stack", "Notes"];
 type Row = { id: number; label: string };
 
-export function AddJobForm({ platforms }: { platforms: string[] }) {
+export function AddJobForm({ platforms, board = "primary" }: { platforms: string[]; board?: "primary" | "secondary" }) {
+  const secondary = board === "secondary";
   const [rows, setRows] = useState<Row[]>([]);
   const [nextId, setNextId] = useState(1);
   const [links, setLinks] = useState<number[]>([]);
@@ -33,12 +34,13 @@ export function AddJobForm({ platforms }: { platforms: string[] }) {
       <Card className="space-y-4">
         <div>
           <p className="text-sm font-semibold">Job details</p>
-          <p className="mt-1 text-xs text-muted">Every field is optional. Fill in only what this job has.</p>
+          <p className="mt-1 text-xs text-muted">{secondary ? "Platform name is required. Everything else is optional." : "Every field is optional. Fill in only what this job has."}</p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
+          <input type="hidden" name="board" value={board} />
           <Input name="title" placeholder="Job title" />
           <Input name="company" placeholder="Company" />
-          <Input name="platform" list="platform-list" placeholder="Platform (linkedin, indeed…)" />
+          <Input name="platform" list="platform-list" required={secondary} placeholder={secondary ? "Platform name (required)" : "Platform (linkedin, indeed…)"} />
           <datalist id="platform-list">{platforms.map((p) => <option key={p} value={p} />)}</datalist>
           <Input name="url" placeholder="Job URL" />
           <Input name="location" placeholder="Location" />

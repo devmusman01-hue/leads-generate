@@ -78,6 +78,31 @@ export const HELP = {
       ] },
     ],
   },
+  secondary: {
+    title: "Secondary jobs",
+    about: "A second job board that works exactly like Received with email: same stages, same filters, same steps. The difference is that its platforms are not fixed in advance, so every job carries the platform name you type when you add it.",
+    sections: [
+      { heading: "How it works", items: [
+        "Add jobs with the Add secondary job page. The platform name is required, so always type where you found the job and use the same spelling every time (e.g. naukri, rozee, company site).",
+        "The platforms you have used appear as chips at the top of this page. Click one to see only jobs from that platform.",
+        "The stages are the same: Added, Waiting for approval, Approved, Applied. Do the same steps as on Received with email: save the customised CV, prepare the application and submit it for approval, then after approval apply and report with proof.",
+        "Secondary jobs and Received with email are separate lists. A job added in one does not appear in the other.",
+        "The same Focus keywords apply here too.",
+      ] },
+    ],
+  },
+  addSecondary: {
+    title: "Add secondary job",
+    about: "Adds a job to the Secondary jobs board. Same form as Add job, except the platform name is required.",
+    sections: [
+      { heading: "How to add", items: [
+        "Check the Focus keywords page first and only add relevant jobs.",
+        "Type the platform name where you found the job. This is required. Reuse the same spelling each time so the platform chips stay clean.",
+        "Fill in whatever else the job has: title, company, URL, location, salary, description. Use Custom fields and Files & links for anything extra.",
+        "Click Add job. It appears on the Secondary jobs page at stage Added. A URL that already exists anywhere in the portal is rejected as a duplicate.",
+      ] },
+    ],
+  },
   addJob: {
     title: "Add job",
     about: "Where new jobs are saved. Jobs differ a lot between platforms, so every field is optional and you can add your own fields.",

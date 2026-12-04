@@ -7,6 +7,7 @@ export type JobLink = { label: string; url: string };
 
 export type Job = {
   id: string;
+  board: "primary" | "secondary";
   title: string;
   company: string;
   platform: string;

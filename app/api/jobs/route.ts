@@ -10,7 +10,9 @@ export async function POST(req: Request) {
   if (!(await isAuthed())) return err("Not logged in. Refresh and sign in again.", 401);
   try {
     const fd = await req.formData();
+    const board = text(fd, "board") === "secondary" ? "secondary" : "primary";
     const v = Object.fromEntries(CORE.map((k) => [k, text(fd, k)])) as Record<(typeof CORE)[number], string>;
+    if (board === "secondary" && !v.platform) return err("Platform is required for secondary jobs. Enter the platform name.");
     const extra = Object.fromEntries(parseFields(fd).map((f) => [f.label, f.value]));
     const links = parseLinks(fd);
     const files = pickFiles(fd, "files");
@@ -30,6 +32,7 @@ export async function POST(req: Request) {
       location: v.location,
       salary: v.salary,
       description: v.description,
+      board,
       status: "added",
       prepared: null,
       applied: null,

@@ -5,7 +5,7 @@ import { jobsCol } from "@/lib/jobs";
 import { AddJobForm } from "./add-job-form";
 
 async function FormWithPlatforms() {
-  const platforms = (await (await jobsCol()).distinct("platform")) as string[];
+  const platforms = (await (await jobsCol()).distinct("platform", { board: { $ne: "secondary" } })) as string[];
   return <AddJobForm platforms={platforms} />;
 }
 

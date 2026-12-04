@@ -11,6 +11,7 @@ export function toJob(d: Document): Job {
   const iso = (v: unknown) => (v instanceof Date ? v.toISOString() : new Date(String(v ?? Date.now())).toISOString());
   return {
     id: String(d._id),
+    board: d.board === "secondary" ? "secondary" : "primary",
     title: d.title ?? "Untitled job",
     company: d.company ?? "",
     platform: d.platform ?? "unknown",

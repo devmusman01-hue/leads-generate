@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { Briefcase, CheckCircle2, Clock, Inbox, LayoutDashboard, ThumbsUp } from "lucide-react";
+import { Briefcase, CheckCircle2, Clock, Inbox, Layers, LayoutDashboard, ThumbsUp } from "lucide-react";
 import { AutoRefresh } from "@/components/auto-refresh";
 import { PageHeader } from "@/components/page-header";
 import { Card, CardTitle } from "@/components/ui/card";
@@ -13,11 +13,15 @@ const ICONS = { added: Inbox, waiting_for_approval: Clock, approved: ThumbsUp, a
 
 async function Stats() {
   const col = await jobsCol();
-  const [byStatus, byPlatform, recent] = await Promise.all([
-    col.aggregate([{ $group: { _id: "$status", n: { $sum: 1 } } }]).toArray(),
-    col.aggregate([{ $group: { _id: "$platform", n: { $sum: 1 } } }, { $sort: { n: -1 } }]).toArray(),
-    col.find().sort({ createdAt: -1 }).limit(6).toArray(),
+  const primary = { board: { $ne: "secondary" } };
+  const [byStatus, byPlatform, recent, secStatus] = await Promise.all([
+    col.aggregate([{ $match: primary }, { $group: { _id: "$status", n: { $sum: 1 } } }]).toArray(),
+    col.aggregate([{ $match: primary }, { $group: { _id: "$platform", n: { $sum: 1 } } }, { $sort: { n: -1 } }]).toArray(),
+    col.find(primary).sort({ createdAt: -1 }).limit(6).toArray(),
+    col.aggregate([{ $match: { board: "secondary" } }, { $group: { _id: "$status", n: { $sum: 1 } } }]).toArray(),
   ]);
+  const secCount = (s: string) => secStatus.find((x) => x._id === s)?.n ?? 0;
+  const secTotal = secStatus.reduce((a, b) => a + b.n, 0);
   const count = (s: string) => byStatus.find((x) => x._id === s)?.n ?? 0;
   const total = byStatus.reduce((a, b) => a + b.n, 0);
   const max = Math.max(1, ...byPlatform.map((p) => p.n));
@@ -27,7 +31,7 @@ async function Stats() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <Card className="flex items-center gap-4">
           <div className="float-icon flex h-11 w-11 items-center justify-center bg-white/10"><Briefcase size={20} /></div>
-          <div><p className="text-2xl font-semibold">{total}</p><p className="text-xs text-muted">Total jobs</p></div>
+          <div><p className="text-2xl font-semibold">{total}</p><p className="text-xs text-muted">Total jobs (Received with email)</p></div>
         </Card>
         {STATUSES.map((s, i) => {
           const Icon = ICONS[s];
@@ -43,6 +47,18 @@ async function Stats() {
           );
         })}
       </div>
+
+      <Link href="/secondary" className="block">
+        <Card className="flex flex-wrap items-center justify-between gap-4 transition-colors hover:bg-white/10">
+          <div className="flex items-center gap-4">
+            <div className="float-icon flex h-11 w-11 items-center justify-center bg-accent/20 text-accent"><Layers size={20} /></div>
+            <div><p className="text-2xl font-semibold">{secTotal}</p><p className="text-xs text-muted">Secondary jobs</p></div>
+          </div>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted">
+            {STATUSES.map((s) => <span key={s}>{STATUS_META[s].label}: <span className="font-semibold text-foreground">{secCount(s)}</span></span>)}
+          </div>
+        </Card>
+      </Link>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>

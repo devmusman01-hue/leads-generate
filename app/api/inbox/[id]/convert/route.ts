@@ -37,6 +37,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
       location: v.location,
       salary: v.salary,
       description: v.description || item.text,
+      board: "primary",
       status: "added",
       prepared: null,
       applied: null,

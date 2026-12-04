@@ -3,13 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Crosshair, FilePlus2, LifeBuoy, MessagesSquare, FileUser, LayoutDashboard, LogOut, Mail, Menu, Radar, UserRound, X } from "lucide-react";
+import { CopyPlus, Crosshair, FilePlus2, Layers, LifeBuoy, MessagesSquare, FileUser, LayoutDashboard, LogOut, Mail, Menu, Radar, UserRound, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/jobs", label: "Received with email", icon: Mail },
+  { href: "/secondary", label: "Secondary jobs", icon: Layers },
+  { href: "/secondary/add", label: "Add secondary job", icon: CopyPlus },
   { href: "/inbox", label: "WhatsApp inbox", icon: MessagesSquare },
   { href: "/add-job", label: "Add job", icon: FilePlus2 },
   { href: "/focus", label: "Focus keywords", icon: Crosshair },
@@ -35,6 +37,8 @@ function Logo() {
 export function Sidebar({ logout }: { logout: () => Promise<void> }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  // Highlight only the most specific match (so /secondary/add does not also light up /secondary)
+  const activeHref = NAV.filter((n) => pathname === n.href || pathname.startsWith(n.href + "/")).sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
   return (
     <>
@@ -64,7 +68,7 @@ export function Sidebar({ logout }: { logout: () => Promise<void> }) {
         </div>
         <nav className="flex flex-1 flex-col gap-2">
           {NAV.map(({ href, label, icon: Icon }, i) => {
-            const active = pathname === href || pathname.startsWith(href + "/");
+            const active = href === activeHref;
             return (
               <Link
                 key={href}
