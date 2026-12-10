@@ -78,6 +78,55 @@ export const HELP = {
       ] },
     ],
   },
+  maps: {
+    title: "Google Maps searches (client hunting)",
+    about: "A list of local businesses (restaurants, cafes, bakeries and similar) that the owner can offer a website to. Every business here must have NO website of its own. Your job is to find them on Google Maps and record their details accurately.",
+    sections: [
+      { heading: "What counts as a good lead", items: [
+        "A real, currently operating local business found on Google Maps, such as a restaurant, cafe, bakery, fast food shop or similar.",
+        "It must have NO website. On its Google Maps listing there is no 'Website' button or link. Also search its name on Google, Facebook and Instagram: if you find its own website (its own domain, not just a social page), do not add it.",
+        "A Facebook page, Instagram profile or Foodpanda listing is fine. Those are not a website. Record them under Social media.",
+        "Prefer businesses with reviews and recent activity. Skip permanently closed ones.",
+      ] },
+      { heading: "How to add one", items: [
+        "Click Add business. Fields marked * are required: the business name and the Google Maps link.",
+        "Google Maps link: open the listing, click Share, then Copy link. Paste it.",
+        "Category (e.g. restaurant, cafe), Platform (where you found it; default is google maps, use facebook or instagram if you found it there) and City / area help the owner filter the list. Use the same spelling every time.",
+        "Address: copy the full address exactly as shown on the listing.",
+        "Contact details: phone, WhatsApp number and email if shown. Use More contacts for owner name or a second number. Never guess a number or email.",
+        "Social media: add every page you find (Facebook, Instagram, TikTok…) with its link. Use the quick buttons.",
+        "Opening hours: enter the open and close time for each day as shown on the listing. Tick Closed on days off. Use Same as Monday to copy one day's hours to all days, then fix the exceptions. Put breaks and special cases (24 hours, closed 2 to 4 PM) in the hours note, and holidays in Other days off.",
+        "Notes: anything useful for the owner (popular items, what they could use, how you found them).",
+        "Tick the confirmation 'I checked: this business has no website', then click Add business.",
+      ] },
+      { heading: "Managing the list", items: [
+        "Filter by status, platform and category with the chips at the top. Search by name, address, city or phone.",
+        "Each card shows the address, Google Maps button, phone, WhatsApp, email, social links and opening hours, with days off in red.",
+        "Use Edit details to correct or complete a business. Never delete one unless the owner asks.",
+        "The status dropdown tracks outreach: New, Contacted, Interested, Client, Not interested. Only change it if the owner asks you to.",
+        "A business that is already in the list (same Google Maps link, or same name and address) is rejected as a duplicate. Do not add it again.",
+      ] },
+    ],
+  },
+  addLead: {
+    title: "Add a business",
+    about: "The form for recording one business found on Google Maps. Be accurate: the owner will use this information to contact the business.",
+    sections: [
+      { heading: "Checklist before you click Add business", items: [
+        "The business has no website of its own (verified on Google Maps and by searching its name).",
+        "The Google Maps link is the Share link of the exact listing.",
+        "Name and address match the listing exactly.",
+        "Phone, WhatsApp and email are copied from the listing or its social pages, not guessed.",
+        "All social media pages you found are added with their links.",
+        "Opening hours are entered for every day, with Closed ticked on days off.",
+      ] },
+      { heading: "Tips", items: [
+        "Same as Monday fills all days from Monday's hours. Then change only the days that differ.",
+        "Leave a time empty if the listing does not show it. Do not guess.",
+        "After adding, check the new card on the Google Maps searches page to confirm everything looks right.",
+      ] },
+    ],
+  },
   secondary: {
     title: "Secondary jobs",
     about: "A second job board that works exactly like Received with email: same stages, same filters, same steps. The difference is that its platforms are not fixed in advance, so every job carries the platform name you type when you add it.",

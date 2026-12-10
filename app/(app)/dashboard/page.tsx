@@ -1,11 +1,13 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { Briefcase, CheckCircle2, Clock, Inbox, Layers, LayoutDashboard, ThumbsUp } from "lucide-react";
+import { Briefcase, CheckCircle2, Clock, Inbox, LayoutDashboard, MapPin, ThumbsUp } from "lucide-react";
 import { AutoRefresh } from "@/components/auto-refresh";
 import { PageHeader } from "@/components/page-header";
 import { Card, CardTitle } from "@/components/ui/card";
 import { StatusBadge } from "@/components/status-badge";
 import { jobsCol, toJob } from "@/lib/jobs";
+import { leadsCol } from "@/lib/leads";
+import { LEAD_STATUSES, LEAD_STATUS_META } from "@/lib/lead-meta";
 import { STATUSES, STATUS_META } from "@/lib/status";
 import { timeAgo } from "@/lib/utils";
 
@@ -18,7 +20,7 @@ async function Stats() {
     col.aggregate([{ $match: primary }, { $group: { _id: "$status", n: { $sum: 1 } } }]).toArray(),
     col.aggregate([{ $match: primary }, { $group: { _id: "$platform", n: { $sum: 1 } } }, { $sort: { n: -1 } }]).toArray(),
     col.find(primary).sort({ createdAt: -1 }).limit(6).toArray(),
-    col.aggregate([{ $match: { board: "secondary" } }, { $group: { _id: "$status", n: { $sum: 1 } } }]).toArray(),
+    (await leadsCol()).aggregate([{ $group: { _id: "$status", n: { $sum: 1 } } }]).toArray(),
   ]);
   const secCount = (s: string) => secStatus.find((x) => x._id === s)?.n ?? 0;
   const secTotal = secStatus.reduce((a, b) => a + b.n, 0);
@@ -48,14 +50,14 @@ async function Stats() {
         })}
       </div>
 
-      <Link href="/secondary" className="block">
+      <Link href="/maps" className="block">
         <Card className="flex flex-wrap items-center justify-between gap-4 transition-colors hover:bg-white/10">
           <div className="flex items-center gap-4">
-            <div className="float-icon flex h-11 w-11 items-center justify-center bg-accent/20 text-accent"><Layers size={20} /></div>
-            <div><p className="text-2xl font-semibold">{secTotal}</p><p className="text-xs text-muted">Secondary jobs</p></div>
+            <div className="float-icon flex h-11 w-11 items-center justify-center bg-accent/20 text-accent"><MapPin size={20} /></div>
+            <div><p className="text-2xl font-semibold">{secTotal}</p><p className="text-xs text-muted">Google Maps businesses</p></div>
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted">
-            {STATUSES.map((s) => <span key={s}>{STATUS_META[s].label}: <span className="font-semibold text-foreground">{secCount(s)}</span></span>)}
+            {LEAD_STATUSES.map((s) => <span key={s}>{LEAD_STATUS_META[s].label}: <span className="font-semibold text-foreground">{secCount(s)}</span></span>)}
           </div>
         </Card>
       </Link>

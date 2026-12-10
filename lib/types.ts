@@ -66,3 +66,26 @@ export type InboxItem = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type LeadHours = { day: string; closed: boolean; open: string; close: string };
+export type Lead = {
+  id: string;
+  name: string;
+  category: string;
+  platform: string;
+  city: string;
+  address: string;
+  mapsUrl: string;
+  phone: string;
+  whatsapp: string;
+  email: string;
+  social: JobLink[];
+  contacts: { label: string; value: string }[];
+  hours: LeadHours[];
+  hoursNote: string;
+  daysOff: string;
+  notes: string;
+  status: import("./lead-meta").LeadStatus;
+  createdAt: string;
+  updatedAt: string;
+};

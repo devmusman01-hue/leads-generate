@@ -7,7 +7,7 @@ import { HELP, type HelpKey } from "@/lib/page-help";
 import { STATUS_META, STATUSES } from "@/lib/status";
 import { AGENT_GUIDE } from "@/lib/agent-guide";
 
-const ORDER: HelpKey[] = ["dashboard", "inbox", "jobs", "addJob", "secondary", "addSecondary", "focus", "profile", "template"];
+const ORDER: HelpKey[] = ["dashboard", "inbox", "jobs", "addJob", "maps", "addLead", "focus", "profile", "template"];
 
 const STATUS_LINES: Record<(typeof STATUSES)[number], string> = {
   added: "The job is saved; nothing is prepared yet, so the agent saves the CV and prepares the application.",

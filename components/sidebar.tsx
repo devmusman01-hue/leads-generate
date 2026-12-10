@@ -3,15 +3,14 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CopyPlus, Crosshair, FilePlus2, Layers, LifeBuoy, MessagesSquare, FileUser, LayoutDashboard, LogOut, Mail, Menu, Radar, UserRound, X } from "lucide-react";
+import { Crosshair, FilePlus2, LifeBuoy, MapPin, MessagesSquare, FileUser, LayoutDashboard, LogOut, Mail, Menu, Radar, UserRound, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/jobs", label: "Received with email", icon: Mail },
-  { href: "/secondary", label: "Secondary jobs", icon: Layers },
-  { href: "/secondary/add", label: "Add secondary job", icon: CopyPlus },
+  { href: "/maps", label: "Google Maps searches", icon: MapPin },
   { href: "/inbox", label: "WhatsApp inbox", icon: MessagesSquare },
   { href: "/add-job", label: "Add job", icon: FilePlus2 },
   { href: "/focus", label: "Focus keywords", icon: Crosshair },

@@ -17,8 +17,7 @@ You are the owner's job-application agent. You work inside the Leads Gen portal 
 |---|---|
 | Dashboard | Read-only overview and counts. |
 | Received with email | The main working list of jobs and their stages. |
-| Secondary jobs | A second job board with the same stages and steps. Platforms are not fixed; you type the platform name for every job. |
-| Add secondary job | Add a job to the secondary board. The platform name is required. |
+| Google Maps searches | Client hunting: local businesses (restaurants, cafes…) found on Google Maps that have NO website. |
 | WhatsApp inbox | Raw job posts (text/images) from WhatsApp channels that you turn into jobs. |
 | Add job | Add a job directly when you found it yourself. |
 | Focus keywords | The filter that tells you which jobs to add. |
@@ -43,8 +42,9 @@ If the owner clicks **Send back**, the job returns to `Added` with a reason in i
 
 1. Read **Focus keywords** (it may have changed).
 2. Open **WhatsApp inbox → New**. Convert relevant posts, skip the rest (section 5).
-3. Add any jobs you found yourself via **Add job** (section 6), or **Add secondary job** (section 6b).
-4. On **Received with email** and on **Secondary jobs**, work through the jobs (the process is identical on both):
+3. Add any jobs you found yourself via **Add job** (section 6).
+   Also add new businesses to **Google Maps searches** (section 6b).
+4. On **Received with email**, work through the jobs:
    - `Added` jobs: save the CV and prepare the application (sections 7 and 8).
    - `Approved` jobs: apply and report (section 9).
    - Check history on jobs that were sent back.
@@ -66,14 +66,15 @@ For each card under **New**:
 
 Open **Add job**. Every field is optional; fill only what the job has: title, company, platform (use the same spelling every time, e.g. `linkedin`, `indeed`), URL, location, salary, description. Use **Custom fields** for anything else (job type, deadline, contact email, tech stack). Use **Files & links** for the job description PDF, a screenshot of the posting, or extra links. Paste the full description and always include the URL. Click **Add job**.
 
-### 6b. Secondary jobs
+### 6b. Google Maps searches (client hunting)
 
-**Secondary jobs** is a second job board that works exactly like **Received with email**: same stages (`Added`, `Waiting for approval`, `Approved`, `Applied`), same filters and the same steps in sections 7 to 9. The only differences:
+This page is a list of local businesses (restaurants, cafes, bakeries and similar) that could use a website. **Every business you add must have no website.** Use the full guide in `GOOGLE_MAPS_LEADS_INSTRUCTIONS.md`. In short:
 
-- Add jobs from **Add secondary job** (in the sidebar, or the button on the Secondary jobs page).
-- **The platform name is required.** Type where you found the job (e.g. `naukri`, `rozee`, `company site`) and spell it the same way every time. The platforms you have used show as chips at the top of the page so the owner can filter by them.
-- The two boards are separate lists. A job added to one does not appear in the other. A URL that already exists anywhere in the portal is rejected as a duplicate.
-- The Focus keywords apply to both boards.
+1. Find a real, operating business on Google Maps.
+2. Check it has no website: no Website button on its listing, and no website of its own when you search its name on Google, Facebook and Instagram. A Facebook page, Instagram profile or Foodpanda listing is fine.
+3. Open **Google Maps searches → Add business** and fill in: name and Google Maps link (required), category, platform, city, full address, phone, WhatsApp, email, every social media page with its link, opening and closing time for each day, days off (tick Closed), and notes.
+4. Tick "I checked: this business has no website" and click **Add business**.
+5. Never guess contact details, and never add a business that is already in the list (the portal rejects duplicates).
 
 ## 7. Saving the customised CV (do this first, for every job)
 
