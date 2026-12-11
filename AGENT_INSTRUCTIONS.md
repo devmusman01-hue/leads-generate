@@ -72,9 +72,10 @@ This page is a list of local businesses (restaurants, cafes, bakeries and simila
 
 1. Find a real, operating business on Google Maps.
 2. Check it has no website: no Website button on its listing, and no website of its own when you search its name on Google, Facebook and Instagram. A Facebook page, Instagram profile or Foodpanda listing is fine.
-3. Open **Google Maps searches → Add business** and fill in: name and Google Maps link (required), category, platform, city, full address, phone, WhatsApp, email, every social media page with its link, opening and closing time for each day, days off (tick Closed), and notes.
+3. Open **Google Maps searches → Add business** and fill in: the **search keyword** you used (required, e.g. `restaurants in Multan`), name and Google Maps link (required), category, platform, city, full address, phone, WhatsApp, email, every social media page with its link, opening and closing time for each day, days off (tick Closed), and notes.
 4. Tick "I checked: this business has no website" and click **Add business**.
-5. Never guess contact details, and never add a business that is already in the list (the portal rejects duplicates).
+5. Open the new business card, expand **Competitors**, and add at least 3 nearby competitors in the same category. For each: name (required), category, Google Maps link, address, phone, WhatsApp, email, social media links, and whether it has a website (and its address if it does). Add notes on how busy it is or what it does well or badly.
+6. Never guess contact details, and never add a business that is already in the list (the portal rejects duplicates).
 
 ## 7. Saving the customised CV (do this first, for every job)
 

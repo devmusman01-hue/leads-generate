@@ -9,13 +9,14 @@ import { Select } from "@/components/ui/input";
 import { SubmitButton } from "@/components/submit-button";
 import { AutoRefresh } from "@/components/auto-refresh";
 import { LeadForm } from "@/components/lead-form";
+import { Competitors } from "@/components/competitors";
 import { deleteLead, setLeadStatus } from "@/actions/leads";
 import { leadsCol, toLead } from "@/lib/leads";
 import { DAYS, LEAD_STATUSES, LEAD_STATUS_META, fmtTime } from "@/lib/lead-meta";
 import { cn, timeAgo } from "@/lib/utils";
 import type { Lead } from "@/lib/types";
 
-type SP = { status?: string; platform?: string; category?: string; q?: string };
+type SP = { status?: string; platform?: string; category?: string; keyword?: string; q?: string };
 
 function href(sp: SP, patch: Partial<SP>) {
   const m = { ...sp, ...patch };
@@ -56,15 +57,18 @@ async function Leads({ searchParams }: { searchParams: Promise<SP> }) {
   if ((LEAD_STATUSES as readonly string[]).includes(sp.status ?? "")) filter.status = sp.status;
   if (sp.platform) filter.platform = sp.platform;
   if (sp.category) filter.category = sp.category;
+  if (sp.keyword) filter.keyword = sp.keyword;
   if (sp.q) {
     const rx = { $regex: sp.q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), $options: "i" };
-    filter.$or = [{ name: rx }, { address: rx }, { city: rx }, { phone: rx }];
+    filter.$or = [{ name: rx }, { address: rx }, { city: rx }, { phone: rx }, { keyword: rx }];
   }
-  const [docs, platforms, categories] = await Promise.all([
+  const [docs, platforms, categories, keywordGroups] = await Promise.all([
     col.find(filter).sort({ createdAt: -1 }).limit(200).toArray(),
     col.distinct("platform"),
     col.distinct("category"),
+    col.aggregate([{ $match: { keyword: { $nin: ["", null] } } }, { $group: { _id: "$keyword", n: { $sum: 1 } } }, { $sort: { n: -1 } }]).toArray(),
   ]);
+  const keywords = keywordGroups.map((k) => ({ word: String(k._id), n: k.n as number }));
   const leads = docs.map(toLead);
   const cats = (categories as string[]).filter(Boolean);
 
@@ -87,6 +91,15 @@ async function Leads({ searchParams }: { searchParams: Promise<SP> }) {
             <Link key={p} href={href(sp, { platform: p })} className={cn(chip(sp.platform === p), "capitalize")}>{p}</Link>
           ))}
         </div>
+        {keywords.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs text-muted">Keyword:</span>
+            <Link href={href(sp, { keyword: undefined })} className={chip(!sp.keyword)}>All</Link>
+            {keywords.map((k) => (
+              <Link key={k.word} href={href(sp, { keyword: k.word })} className={chip(sp.keyword === k.word)}>{k.word} ({k.n})</Link>
+            ))}
+          </div>
+        )}
         {cats.length > 0 && (
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs text-muted">Category:</span>
@@ -100,7 +113,8 @@ async function Leads({ searchParams }: { searchParams: Promise<SP> }) {
           {sp.status && <input type="hidden" name="status" value={sp.status} />}
           {sp.platform && <input type="hidden" name="platform" value={sp.platform} />}
           {sp.category && <input type="hidden" name="category" value={sp.category} />}
-          <input name="q" defaultValue={sp.q} placeholder="Search name, address, city or phone…" className="h-10 w-full rounded-xl border border-white/10 bg-black/40 px-3.5 text-sm outline-none focus:border-accent/70 sm:w-80" />
+          {sp.keyword && <input type="hidden" name="keyword" value={sp.keyword} />}
+          <input name="q" defaultValue={sp.q} placeholder="Search name, address, city, phone or keyword…" className="h-10 w-full rounded-xl border border-white/10 bg-black/40 px-3.5 text-sm outline-none focus:border-accent/70 sm:w-80" />
           <Button variant="glass">Search</Button>
         </form>
       </div>
@@ -121,6 +135,8 @@ async function Leads({ searchParams }: { searchParams: Promise<SP> }) {
                   <Badge className={LEAD_STATUS_META[l.status].cls}>{LEAD_STATUS_META[l.status].label}</Badge>
                 </div>
               </div>
+
+              {l.keyword && <p className="text-xs text-muted">Search keyword: <Link href={href({}, { keyword: l.keyword })} className="text-accent hover:underline">{l.keyword}</Link></p>}
 
               {l.address && <p className="flex items-start gap-2 text-sm"><MapPin size={15} className="mt-0.5 shrink-0 text-accent" /> <span className="break-words">{l.address}</span></p>}
 
@@ -149,6 +165,8 @@ async function Leads({ searchParams }: { searchParams: Promise<SP> }) {
 
               <Hours lead={l} />
 
+              <Competitors lead={l} />
+
               {l.notes && <p className="whitespace-pre-wrap break-words text-xs text-muted">{l.notes}</p>}
 
               <form action={setLeadStatus} className="flex gap-2">
@@ -162,7 +180,7 @@ async function Leads({ searchParams }: { searchParams: Promise<SP> }) {
               <details className="rounded-xl border border-white/10 p-4 text-sm">
                 <summary className="cursor-pointer text-xs font-medium">Edit details</summary>
                 <div className="mt-4">
-                  <LeadForm lead={l} compact categories={cats} platforms={(platforms as string[]).filter(Boolean)} />
+                  <LeadForm lead={l} compact categories={cats} platforms={(platforms as string[]).filter(Boolean)} keywords={keywords.map((k) => k.word)} />
                 </div>
               </details>
 

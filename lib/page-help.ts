@@ -89,7 +89,8 @@ export const HELP = {
         "Prefer businesses with reviews and recent activity. Skip permanently closed ones.",
       ] },
       { heading: "How to add one", items: [
-        "Click Add business. Fields marked * are required: the business name and the Google Maps link.",
+        "Click Add business. Fields marked * are required: the search keyword, the business name and the Google Maps link.",
+        "Search keyword: type the exact keyword you searched on Google Maps to find this business (for example 'restaurants in Multan' or 'cafes near Gulgasht'). Reuse the same wording for businesses found with the same search. The owner uses it to see what you are targeting and to filter the list.",
         "Google Maps link: open the listing, click Share, then Copy link. Paste it.",
         "Category (e.g. restaurant, cafe), Platform (where you found it; default is google maps, use facebook or instagram if you found it there) and City / area help the owner filter the list. Use the same spelling every time.",
         "Address: copy the full address exactly as shown on the listing.",
@@ -98,8 +99,18 @@ export const HELP = {
         "Opening hours: enter the open and close time for each day as shown on the listing. Tick Closed on days off. Use Same as Monday to copy one day's hours to all days, then fix the exceptions. Put breaks and special cases (24 hours, closed 2 to 4 PM) in the hours note, and holidays in Other days off.",
         "Notes: anything useful for the owner (popular items, what they could use, how you found them).",
         "Tick the confirmation 'I checked: this business has no website', then click Add business.",
+        "Then add the business's competitors on its card (see Competitors below).",
+      ] },
+      { heading: "Competitors (required for every business)", items: [
+        "After adding a business, open its card and expand Competitors, then click '+ Add a competitor'. Add at least 3 nearby competitors in the same category and area. The card warns 'none recorded yet' until you do.",
+        "Find them on the same Google Maps search results, or nearby listings of the same type.",
+        "For each competitor record: name (required), category, Google Maps link, address, phone, WhatsApp, email, and every social media page with its link.",
+        "Website: you must say whether the competitor has a website ('No website' or 'Has a website'). If it has one, enter its address. Check the Google Maps listing and search its name to be sure.",
+        "Use Notes for useful facts: how busy it is, rating, what it does well or badly, what the client could do better.",
+        "Use Edit competitor to correct one, and Remove only for mistakes or duplicates. The same competitor cannot be added twice to one business.",
       ] },
       { heading: "Managing the list", items: [
+        "Use the Keyword chips at the top to see which searches have produced businesses, with a count for each.",
         "Filter by status, platform and category with the chips at the top. Search by name, address, city or phone.",
         "Each card shows the address, Google Maps button, phone, WhatsApp, email, social links and opening hours, with days off in red.",
         "Use Edit details to correct or complete a business. Never delete one unless the owner asks.",
@@ -114,6 +125,7 @@ export const HELP = {
     sections: [
       { heading: "Checklist before you click Add business", items: [
         "The business has no website of its own (verified on Google Maps and by searching its name).",
+        "The search keyword is the exact search you used on Google Maps.",
         "The Google Maps link is the Share link of the exact listing.",
         "Name and address match the listing exactly.",
         "Phone, WhatsApp and email are copied from the listing or its social pages, not guessed.",
@@ -123,7 +135,8 @@ export const HELP = {
       { heading: "Tips", items: [
         "Same as Monday fills all days from Monday's hours. Then change only the days that differ.",
         "Leave a time empty if the listing does not show it. Do not guess.",
-        "After adding, check the new card on the Google Maps searches page to confirm everything looks right.",
+        "After adding, open the new card, expand Competitors and add at least 3 competitors with their contact details, social media and website status.",
+        "Check the card on the Google Maps searches page to confirm everything looks right.",
       ] },
     ],
   },

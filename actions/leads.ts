@@ -26,3 +26,9 @@ export async function deleteLead(formData: FormData) {
   await col.deleteOne({ _id });
   revalidatePath("/", "layout");
 }
+
+export async function deleteCompetitor(formData: FormData) {
+  const { _id, col } = await ctx(formData);
+  await col.updateOne({ _id }, { $pull: { competitors: { id: String(formData.get("cid")) } }, $set: { updatedAt: new Date() } } as never);
+  revalidatePath("/", "layout");
+}

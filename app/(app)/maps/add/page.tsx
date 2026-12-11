@@ -6,8 +6,9 @@ import { leadsCol } from "@/lib/leads";
 
 async function Form() {
   const col = await leadsCol();
-  const [categories, platforms] = await Promise.all([col.distinct("category"), col.distinct("platform")]);
-  return <LeadForm categories={(categories as string[]).filter(Boolean)} platforms={(platforms as string[]).filter(Boolean)} />;
+  const [categories, platforms, keywords] = await Promise.all([col.distinct("category"), col.distinct("platform"), col.distinct("keyword")]);
+  const clean = (x: unknown) => (x as string[]).filter(Boolean);
+  return <LeadForm categories={clean(categories)} platforms={clean(platforms)} keywords={clean(keywords)} />;
 }
 
 export default function AddLeadPage() {

@@ -9,9 +9,9 @@ import { Label, useSubmit } from "@/components/job-forms";
 import { DAYS, SOCIAL_SUGGESTIONS } from "@/lib/lead-meta";
 import type { Lead, LeadHours } from "@/lib/types";
 
-type Pair = { id: number; a: string; b: string };
+export type Pair = { id: number; a: string; b: string };
 
-function PairRows({
+export function PairRows({
   rows,
   setRows,
   names,
@@ -52,11 +52,13 @@ export function LeadForm({
   lead,
   categories,
   platforms,
+  keywords,
   compact = false,
 }: {
   lead?: Lead;
   categories: string[];
   platforms: string[];
+  keywords: string[];
   compact?: boolean;
 }) {
   const [hours, setHours] = useState<LeadHours[]>(lead?.hours ?? emptyHours());
@@ -88,6 +90,11 @@ export function LeadForm({
         <Card className="space-y-4">
           <p className="text-sm font-semibold">Business</p>
           <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-1.5 sm:col-span-2">
+              <Label hint="The exact keyword/search you used on Google Maps to find this business (e.g. restaurants in Multan).">Search keyword *</Label>
+              <Input name="keyword" defaultValue={lead?.keyword} list="lead-keywords" placeholder="e.g. restaurants in Multan" required />
+              <datalist id="lead-keywords">{keywords.map((k) => <option key={k} value={k} />)}</datalist>
+            </div>
             <Input name="name" defaultValue={lead?.name} placeholder="Business name *" required />
             <Input name="category" defaultValue={lead?.category} list="lead-categories" placeholder="Category (restaurant, cafe…)" />
             <datalist id="lead-categories">{categories.map((c) => <option key={c} value={c} />)}</datalist>
