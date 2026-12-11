@@ -11,7 +11,7 @@ export const FILE_CLS =
   "block w-full rounded-xl border border-dashed border-white/20 bg-black/30 p-3 text-xs text-muted file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-black";
 
 // Screenshots are shrunk in the browser so they fit Vercel's ~4.5 MB request limit.
-async function shrink(file: File): Promise<File> {
+export async function shrink(file: File): Promise<File> {
   if (!file.type.startsWith("image/") || file.type === "image/gif") return file;
   try {
     const bmp = await createImageBitmap(file);
@@ -28,7 +28,7 @@ async function shrink(file: File): Promise<File> {
   }
 }
 
-export function useSubmit(url: string, fileFields: string[], onDone?: (form: HTMLFormElement) => void) {
+export function useSubmit(url: string, fileFields: string[], onDone?: (form: HTMLFormElement, data: { id?: string }) => void) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -57,7 +57,7 @@ export function useSubmit(url: string, fileFields: string[], onDone?: (form: HTM
         setError(j.error ?? `Failed (HTTP ${res.status})`);
         return;
       }
-      onDone?.(form);
+      onDone?.(form, j);
       router.refresh();
     } catch {
       setError("Network error. Please try again.");

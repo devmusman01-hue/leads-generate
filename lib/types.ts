@@ -67,41 +67,25 @@ export type InboxItem = {
   updatedAt: string;
 };
 
+export type PlaceImage = { url: string; publicId: string };
+export type PlaceContact = { label: string; value: string };
 export type Competitor = {
   id: string;
   name: string;
-  category: string;
+  description: string;
   mapsUrl: string;
-  address: string;
-  phone: string;
-  whatsapp: string;
-  email: string;
-  social: JobLink[];
-  hasWebsite: boolean;
-  website: string;
-  notes: string;
+  images: PlaceImage[];
+  contacts: PlaceContact[];
 };
-export type LeadHours = { day: string; closed: boolean; open: string; close: string };
-export type Lead = {
+export type Place = {
   id: string;
   name: string;
-  category: string;
-  platform: string;
-  city: string;
-  address: string;
+  description: string;
   mapsUrl: string;
-  keyword: string;
-  phone: string;
-  whatsapp: string;
-  email: string;
-  social: JobLink[];
-  contacts: { label: string; value: string }[];
+  images: PlaceImage[];
+  contacts: PlaceContact[];
+  status: "added" | "applied";
   competitors: Competitor[];
-  hours: LeadHours[];
-  hoursNote: string;
-  daysOff: string;
-  notes: string;
-  status: import("./lead-meta").LeadStatus;
   createdAt: string;
-  updatedAt: string;
+  completedAt: string;
 };

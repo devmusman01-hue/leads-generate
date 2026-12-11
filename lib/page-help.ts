@@ -78,65 +78,99 @@ export const HELP = {
       ] },
     ],
   },
-  maps: {
-    title: "Google Maps searches (client hunting)",
-    about: "A list of local businesses (restaurants, cafes, bakeries and similar) that the owner can offer a website to. Every business here must have NO website of its own. Your job is to find them on Google Maps and record their details accurately.",
+  assets: {
+    title: "Asset management",
+    about: "Every image stored in Cloudinary, newest first. This page is for the owner. Agents do not need it.",
     sections: [
-      { heading: "What counts as a good lead", items: [
-        "A real, currently operating local business found on Google Maps, such as a restaurant, cafe, bakery, fast food shop or similar.",
-        "It must have NO website. On its Google Maps listing there is no 'Website' button or link. Also search its name on Google, Facebook and Instagram: if you find its own website (its own domain, not just a social page), do not add it.",
-        "A Facebook page, Instagram profile or Foodpanda listing is fine. Those are not a website. Record them under Social media.",
-        "Prefer businesses with reviews and recent activity. Skip permanently closed ones.",
+      { heading: "What you see", items: [
+        "A grid of all images with their size, dimensions and upload date.",
+        "A green label shows which restaurant or competitor uses the image (click it to open that page). 'Not used anywhere' means nothing in the portal uses it.",
+        "Use View to open the full-size image.",
       ] },
-      { heading: "How to add one", items: [
-        "Click Add business. Fields marked * are required: the search keyword, the business name and the Google Maps link.",
-        "Search keyword: type the exact keyword you searched on Google Maps to find this business (for example 'restaurants in Multan' or 'cafes near Gulgasht'). Reuse the same wording for businesses found with the same search. The owner uses it to see what you are targeting and to filter the list.",
-        "Google Maps link: open the listing, click Share, then Copy link. Paste it.",
-        "Category (e.g. restaurant, cafe), Platform (where you found it; default is google maps, use facebook or instagram if you found it there) and City / area help the owner filter the list. Use the same spelling every time.",
-        "Address: copy the full address exactly as shown on the listing.",
-        "Contact details: phone, WhatsApp number and email if shown. Use More contacts for owner name or a second number. Never guess a number or email.",
-        "Social media: add every page you find (Facebook, Instagram, TikTok…) with its link. Use the quick buttons.",
-        "Opening hours: enter the open and close time for each day as shown on the listing. Tick Closed on days off. Use Same as Monday to copy one day's hours to all days, then fix the exceptions. Put breaks and special cases (24 hours, closed 2 to 4 PM) in the hours note, and holidays in Other days off.",
-        "Notes: anything useful for the owner (popular items, what they could use, how you found them).",
-        "Tick the confirmation 'I checked: this business has no website', then click Add business.",
-        "Then add the business's competitors on its card (see Competitors below).",
-      ] },
-      { heading: "Competitors (required for every business)", items: [
-        "After adding a business, open its card and expand Competitors, then click '+ Add a competitor'. Add at least 3 nearby competitors in the same category and area. The card warns 'none recorded yet' until you do.",
-        "Find them on the same Google Maps search results, or nearby listings of the same type.",
-        "For each competitor record: name (required), category, Google Maps link, address, phone, WhatsApp, email, and every social media page with its link.",
-        "Website: you must say whether the competitor has a website ('No website' or 'Has a website'). If it has one, enter its address. Check the Google Maps listing and search its name to be sure.",
-        "Use Notes for useful facts: how busy it is, rating, what it does well or badly, what the client could do better.",
-        "Use Edit competitor to correct one, and Remove only for mistakes or duplicates. The same competitor cannot be added twice to one business.",
-      ] },
-      { heading: "Managing the list", items: [
-        "Use the Keyword chips at the top to see which searches have produced businesses, with a count for each.",
-        "Filter by status, platform and category with the chips at the top. Search by name, address, city or phone.",
-        "Each card shows the address, Google Maps button, phone, WhatsApp, email, social links and opening hours, with days off in red.",
-        "Use Edit details to correct or complete a business. Never delete one unless the owner asks.",
-        "The status dropdown tracks outreach: New, Contacted, Interested, Client, Not interested. Only change it if the owner asks you to.",
-        "A business that is already in the list (same Google Maps link, or same name and address) is rejected as a duplicate. Do not add it again.",
+      { heading: "Deleting", items: [
+        "Delete removes the image from Cloudinary for good and also removes it from any restaurant or competitor that used it. A confirmation popup appears first: click Yes, delete to confirm, or Cancel.",
+        "Unused images are safe to delete. Deleting a used image leaves that restaurant or competitor with fewer pictures.",
+        "More than 36 images are split into pages. Use Next page at the bottom.",
       ] },
     ],
   },
-  addLead: {
-    title: "Add a business",
-    about: "The form for recording one business found on Google Maps. Be accurate: the owner will use this information to contact the business.",
+  maps: {
+    title: "Google Maps searches (client hunting)",
+    about: "A list of local restaurants that could use a website. Every restaurant here must have NO website of its own. Your job is to find them on Google Maps, analyse each business, and record it with images, a description and its contacts, plus its competitors.",
     sections: [
-      { heading: "Checklist before you click Add business", items: [
-        "The business has no website of its own (verified on Google Maps and by searching its name).",
-        "The search keyword is the exact search you used on Google Maps.",
-        "The Google Maps link is the Share link of the exact listing.",
-        "Name and address match the listing exactly.",
-        "Phone, WhatsApp and email are copied from the listing or its social pages, not guessed.",
-        "All social media pages you found are added with their links.",
-        "Opening hours are entered for every day, with Closed ticked on days off.",
+      { heading: "What counts as a good restaurant", items: [
+        "A real, currently operating restaurant found on Google Maps.",
+        "It must have NO website. On its Google Maps listing there is no 'Website' button or link. Also search its name on Google, Facebook and Instagram: if you find its own website (its own domain, not just a social page), do not add it.",
+        "A Facebook page, Instagram profile or Foodpanda listing is fine. Those are not a website. Add them under Contacts.",
+        "Skip permanently closed places.",
       ] },
-      { heading: "Tips", items: [
-        "Same as Monday fills all days from Monday's hours. Then change only the days that differ.",
-        "Leave a time empty if the listing does not show it. Do not guess.",
-        "After adding, open the new card, expand Competitors and add at least 3 competitors with their contact details, social media and website status.",
-        "Check the card on the Google Maps searches page to confirm everything looks right.",
+      { heading: "How to add one", items: [
+        "Click Add restaurant. Required: name, Google Maps link, description and at least 2 images.",
+        "Google Maps link: open the listing, click Share, then Copy link, and paste it.",
+        "Description: write your own analysis of the business: what it is, what it offers, its style and location, how popular it is, and why it needs a website.",
+        "Images: choose at least 2 clear photos of the business (take screenshots of its Google Maps photos). They upload to Cloudinary and show as previews.",
+        "Contacts: add the social media and contact links you found on the listing (Instagram, Facebook, TikTok, YouTube, WhatsApp, phone, email). Pick the type, then enter the link, number or email. Skip it if you find none.",
+        "Click Add restaurant. You will land on its page, where you add its competitors.",
+      ] },
+      { heading: "The list", items: [
+        "Each card shows the name, description and Google Maps link. Click a card to open the restaurant.",
+        "The Added tab shows restaurants you are still working on. The Applied tab shows those marked as completed.",
+        "A restaurant that is already in the list (same Google Maps link) is rejected as a duplicate.",
+      ] },
+    ],
+  },
+  addPlace: {
+    title: "Add restaurant",
+    about: "The form for recording one restaurant found on Google Maps. Be accurate: the owner uses this to approach the business.",
+    sections: [
+      { heading: "Checklist before you click Add restaurant", items: [
+        "The restaurant has no website of its own (verified on Google Maps and by searching its name).",
+        "The Google Maps link is the Share link of the exact listing.",
+        "The description is your own analysis, not a copy of the listing text.",
+        "At least 2 clear images are uploaded (wait until the previews show).",
+        "Contacts are only links, numbers and emails that you actually found. Never guess.",
+      ] },
+      { heading: "Next", items: [
+        "After adding you land on the restaurant's page. Add its competitors from the right side with Add competitor.",
+      ] },
+    ],
+  },
+  place: {
+    title: "Restaurant page",
+    about: "The full details of one restaurant on the left, and its competitors on the right.",
+    sections: [
+      { heading: "What you see", items: [
+        "Left: the restaurant's name, its images, your description, and its contacts as icons. Click an icon to open that link.",
+        "Right: its competitors as a list with an image, name and Google Maps link. Click one to open its full page.",
+      ] },
+      { heading: "What to do here", items: [
+        "Add competitors: click Add competitor and record at least 3 nearby restaurants that compete with this one.",
+        "When the restaurant is fully done (details and competitors recorded), click Mark as completed. It moves to the Applied tab.",
+        "Delete it removes the restaurant, its competitors and their images. Only use it for mistakes or duplicates, or when the owner asks. A confirmation popup appears inside the page (not a browser alert): click Yes, delete to confirm, or Cancel to back out.",
+      ] },
+    ],
+  },
+  addCompetitor: {
+    title: "Add competitor",
+    about: "Records one competitor of the restaurant. It uses the same details as a restaurant.",
+    sections: [
+      { heading: "How to add", items: [
+        "A competitor is another restaurant nearby that serves similar customers. Find it in the same Google Maps search or nearby listings.",
+        "Required: name, Google Maps link, description and at least 1 image.",
+        "Description: your analysis of that competitor: what it offers, how strong it is, and whether it has a website or relies on social media.",
+        "Contacts: add its social media and contact links. If it has its own website, add it as a Website contact.",
+        "Click Add competitor. You return to the restaurant page where it now appears in the list.",
+      ] },
+    ],
+  },
+  competitor: {
+    title: "Competitor page",
+    about: "The full details of one competitor, shown in the same layout as a restaurant. The title at the top says which restaurant it competes with.",
+    sections: [
+      { heading: "What to do here", items: [
+        "Check the details are complete and accurate.",
+        "Delete it removes this competitor and its images. Only use it for mistakes or duplicates. A confirmation popup appears inside the page: click Yes, delete to confirm, or Cancel to back out.",
+        "Use Back to return to the restaurant.",
       ] },
     ],
   },
